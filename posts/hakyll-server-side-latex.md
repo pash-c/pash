@@ -9,7 +9,7 @@ In the process of setting up this blog, two slightly tricky things to set up wer
   1. Server-side rendering of latex.
   2. Generating sidenotes instead of footnotes.
 
-I figured I would share the Haskell code I used to accomplish these things in case it is helpful to anyone else (and because I am in need of content to post).
+I figured I would share the Haskell code I used to accomplish these things in case it is helpful to anyone else.
 
 For the first problem I was very grateful that there were some examples of how to accomplish this online[^1]. You can't avoid javascript entirely and need to install [KaTeX](https://katex.org/docs/node) to render the math. You also have to link the KaTeX css with:
 
@@ -53,7 +53,7 @@ pandocMathCompiler =
 
 The line: ```defaultHakyllWriterOptions { writerReferenceLocation = EndOfBlock}``` solves problem number 2, and places footnotes right after the block they are placed in, instead of at the end of the html. Some custom CSS can then turn them into the sidenotes you see in this post. The full source is on my GitHub.
 
-Boom, we have pretty pre-rendered math equations[^2]:
+Now we have both pretty pre-rendered math equations[^2]:
 
 $$
 \int_{\partial M} \omega = \int_M d\omega.
