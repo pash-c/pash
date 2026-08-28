@@ -3,5 +3,5 @@ images/source/*
 ./*
 dist-newstyle
 .DS_Store
-
+new_images/*
 

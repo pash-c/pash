@@ -10,10 +10,10 @@ import Data.Fixed (mod')
 
 
 targetHeight :: Int
-targetHeight = 85
+targetHeight = 130
 
 saturationBoost :: Double
-saturationBoost = 0.10
+saturationBoost = 0.45
 
 generateMissingImages :: IO()
 generateMissingImages = do

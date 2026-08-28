@@ -6,19 +6,20 @@ const context = canvas.getContext("2d");
 const cellSize = 5;
 
 const paintings = [
-    { file: "tranquility_levitan.jpg", artist: "Levitan", link:
-  "https://en.wikipedia.org/wiki/Isaac_Levitan" },
-    { file: "spring_in_italy_levitan.jpg", artist: "Levitan", link:
-  "https://en.wikipedia.org/wiki/Isaac_Levitan" },
-    { file: "a_quiet_monastery_levitan.jpg", artist: "Levitan", link:
-  "https://en.wikipedia.org/wiki/Isaac_Levitan" },
-    { file: "rye_shishkin.jpg", artist: "Shishkin", link:
-  "https://en.wikipedia.org/wiki/Ivan_Shishkin" },
-    { file: "wet_meadow_vasilyev.jpg", artist: "Vasilyev", link:
-  "https://en.wikipedia.org/wiki/Fyodor_Vasilyev" },
-  { file: "thaw_vasilyev.jpg", artist: "Vasilyev", link:
-  "https://en.wikipedia.org/wiki/Fyodor_Vasilyev" },
+    { file: "tranquility_levitan.jpg", artist: "Levitan", link: "https://en.wikipedia.org/wiki/Isaac_Levitan" },
+    { file: "spring_in_italy_levitan.jpg", artist: "Levitan", link: "https://en.wikipedia.org/wiki/Isaac_Levitan" },
+    { file: "a_quiet_monastery_levitan.jpg", artist: "Levitan", link: "https://en.wikipedia.org/wiki/Isaac_Levitan" },
+    { file: "rye_shishkin.jpg", artist: "Shishkin", link: "https://en.wikipedia.org/wiki/Ivan_Shishkin" },
+    { file: "wet_meadow_vasilyev.jpg", artist: "Vasilyev", link: "https://en.wikipedia.org/wiki/Fyodor_Vasilyev" },
+    { file: "thaw_vasilyev.jpg", artist: "Vasilyev", link: "https://en.wikipedia.org/wiki/Fyodor_Vasilyev" },
+    { file: "kiss_to_the_earth1_roerich.jpg", artist: "Roerich", link: "https://en.wikipedia.org/wiki/Nicholas_Roerich"},
+    { file: "palace_roerich.jpg", artist: "Roerich", link: "https://en.wikipedia.org/wiki/Nicholas_Roerich"},
+    { file: "star_of_hero_roerich.jpg", artist: "Roerich", link: "https://en.wikipedia.org/wiki/Nicholas_Roerich"},
+    { file: "house_by_railroad_hopper.jpg", artist: "Hopper", link: "https://en.wikipedia.org/wiki/Edward_Hopper"},
+    { file: "nighthawks_hopper.jpg", artist: "Hopper", link: "https://en.wikipedia.org/wiki/Edward_Hopper"},
+    { file: "railroad.jpg", artist: "Hopper", link: "https://en.wikipedia.org/wiki/Edward_Hopper"},
   ];
+
 const pick = paintings[Math.floor(Math.random() * paintings.length)];
 const creditLink = document.querySelector(".image-credit");
 creditLink.href = pick.link;
