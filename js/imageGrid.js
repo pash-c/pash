@@ -18,6 +18,7 @@ const paintings = [
     { file: "house_by_railroad_hopper.jpg", artist: "Hopper", link: "https://en.wikipedia.org/wiki/Edward_Hopper"},
     { file: "nighthawks_hopper.jpg", artist: "Hopper", link: "https://en.wikipedia.org/wiki/Edward_Hopper"},
     { file: "railroad_hopper.jpg", artist: "Hopper", link: "https://en.wikipedia.org/wiki/Edward_Hopper"},
+    { file: "park_klimt.jpg", artist: "Klimt", link: "https://en.wikipedia.org/wiki/List_of_paintings_by_Gustav_Klimt"},
   ];
 
 const pick = paintings[Math.floor(Math.random() * paintings.length)];
