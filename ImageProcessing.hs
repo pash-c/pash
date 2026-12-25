@@ -10,7 +10,7 @@ import Data.Fixed (mod')
 
 
 targetHeight :: Int
-targetHeight = 130
+targetHeight = 90
 
 saturationBoost :: Double
 saturationBoost = 0.45
