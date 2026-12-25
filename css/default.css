@@ -1,4 +1,8 @@
 html {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding-bottom: 5rem;
   font-size: 62.5%;
   background-color: #f8f8f8;
   font-family: Charter, 'Times New Roman', Times, serif;
@@ -92,10 +96,15 @@ figcaption a {
  }
 
 footer {
-  margin-top: 3rem;
-  padding: 1.2rem 0;
-  font-size: 1.4rem;
-  color: #555;
+  position: absolute;
+  right: 2rem;
+  bottom: 1.5rem;
+  font-size: 1.1rem;
+  color: #888;
+}
+
+footer a {
+  color: inherit;
 }
 
 #logo{
@@ -119,9 +128,6 @@ p code {
   }
   header {
     margin: 4.2rem 0;
-  }
-  footer {
-    text-align: center;
   }
   .sidenote-block,
   .footnotes-end-of-block {
@@ -187,9 +193,6 @@ p code {
   header {
     margin: 0 0 3rem;
     padding: 1.2rem 0;
-  }
-  footer {
-    text-align: right;
   }
   .footnotes-end-of-block {
     position: absolute;
