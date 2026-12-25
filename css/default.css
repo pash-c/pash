@@ -84,14 +84,18 @@ figcaption a {
 }
 
 .next-image {
-  padding: 0.4rem 0 0.4rem 1.5rem;
+  padding: 1.1rem 1px 1.1rem 2.8rem;
   border: none;
   background: none;
-  font-family: inherit;
-  font-size: 1.8rem;
-  line-height: 1;
-  color: #777;
+  color: #bbb;
   cursor: pointer;
+}
+.next-image::before {
+  content: "";
+  display: block;
+  width: 4px;
+  height: 4px;
+  background-color: currentColor;
 }
 .next-image:hover {
   color: #000;
