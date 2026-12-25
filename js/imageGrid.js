@@ -29,16 +29,40 @@ const paintings = [
     { file: "van_gogh_wheat_field_with_cypresses.jpg", artist: "Van Gogh", link: "https://en.wikipedia.org/wiki/Vincent_van_Gogh" },
   ];
 
-const pick = paintings[Math.floor(Math.random() * paintings.length)];
 const creditLink = document.querySelector(".image-credit");
-creditLink.href = pick.link;
-creditLink.textContent = pick.artist;
-img.src = `images/downsampled/${pick.file}`;
+let pick = null;
+let queue = [];
+
+function shuffle(list) {
+    const shuffled = [...list];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+}
+
+// go through every painting once before repeating any
+function showNextPainting() {
+    if (queue.length === 0) {
+        queue = shuffle(paintings);
+        // don't show the same painting twice in a row after a reshuffle
+        if (queue[queue.length - 1] === pick) queue.reverse();
+    }
+    pick = queue.pop();
+    img.src = `images/downsampled/${pick.file}`;
+}
+
+document.querySelector(".next-image").addEventListener("click", showNextPainting);
+showNextPainting();
 
 
 let grid = []
 let ogGrid = []
 img.addEventListener("load", () => {
+    resetAnimation();
+    creditLink.href = pick.link;
+    creditLink.textContent = pick.artist;
 
     //load image off screen
     let can = document.createElement('canvas');
@@ -53,6 +77,7 @@ img.addEventListener("load", () => {
     const pixelArray = imageData.data;
 
     //create the grid from pixel data
+    grid = [];
     initializeImageGrid(grid, pixelArray, can.width, can.height);
     ogGrid = grid.map(row => row.map(cell => ({...cell})));
 
@@ -64,21 +89,22 @@ img.addEventListener("load", () => {
 let clickCount = 0;
 let running = false;
 let animationFrameId = null;
+
+function resetAnimation() {
+    cancelAnimationFrame(animationFrameId);
+    animationFrameId = null;
+    running = false;
+    clickCount = 0;
+    rebuildProb = 0;
+}
+
 canvas.addEventListener(
     "click",
     () => {
 
     if (rebuildProb >= 1.0){
-        clickCount = 0;
-
-        cancelAnimationFrame(animationFrameId);
-        animationFrameId = null;
-        running = false;
-
+        resetAnimation();
         grid = ogGrid.map(row => row.map(cell => ({...cell})));
-
-        rebuildProb = 0;
-
         drawGrid(grid);
     }
     clickCount++;
@@ -91,15 +117,10 @@ canvas.addEventListener(
         addRandomNoise(grid, .6);
         drawGrid(grid);
     }
-    if(clickCount >= 3){
+    if (clickCount >= 3 && !running) {
         running = true;
+        animationFrameId = requestAnimationFrame(tick);
     }
-    if (running) {
-            animationFrameId = requestAnimationFrame(tick);
-        } else {
-            cancelAnimationFrame(animationFrameId);
-            animationFrameId = null;
-        }
 }
 );
 
@@ -115,9 +136,16 @@ function tick(time){
         }
         grid = conwayGame(grid, rebuildProb);
         lastUpdate = time;
+        drawGrid(grid);
+
+        // fully rebuilt, nothing left to animate
+        if (rebuildProb >= 1.0) {
+            running = false;
+            animationFrameId = null;
+            return;
+        }
     }
-    drawGrid(grid);
-    requestAnimationFrame(tick);
+    animationFrameId = requestAnimationFrame(tick);
 }
 
 

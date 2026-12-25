@@ -73,11 +73,28 @@ a {
 }
 
 figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   font-family: "Elms Sans";
   font-size: 1.0rem;
 }
 figcaption a {
   text-decoration: none;
+}
+
+.next-image {
+  padding: 0.4rem 0 0.4rem 1.5rem;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: #777;
+  cursor: pointer;
+}
+.next-image:hover {
+  color: #000;
 }
 
 .post-list{
@@ -185,6 +202,11 @@ p code {
   }
 }
 @media (min-width: 640px) {
+  /* fits the tallest painting, so the page doesn't jump between them */
+  .visualization {
+    min-height: 610px;
+    align-items: flex-end;
+  }
   body {
     width: 65rem;
     margin: 0 auto;
